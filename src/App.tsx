@@ -97,6 +97,18 @@ const educationDrafts = {
       note: 'Formación universitaria para abordar de forma disciplinada y sistemática el análisis, desarrollo, evaluación e implantación de aplicaciones web.',
     },
     {
+      focus: 'Persistencia relacional con Spring Data JPA',
+      topics: [
+        'Conexión Spring Boot–MySQL y modelado de entities con JPA e Hibernate',
+        'Relaciones, claves compuestas y estrategias de carga Lazy y Eager',
+        'Repositories CRUD, JdbcTemplate y operaciones de persistencia',
+        'Query methods, Optional, paginación y ordenamiento dinámico',
+        'JPQL, SQL nativo, projections, SpEL y stored procedures',
+        'Transacciones ACID, rollback y auditoría con Entity Listeners',
+      ],
+      note: 'Recorrido práctico para modelar, consultar y mantener datos relacionales desde una API con Spring Boot, Spring Data JPA y MySQL.',
+    },
+    {
       focus: 'Diseño de Skills para Claude Code',
       topics: [
         'Estructura de SKILL.md, frontmatter y coincidencia semántica',
@@ -205,6 +217,18 @@ const educationDrafts = {
         'Security, legislation and supervised technical practice',
       ],
       note: 'University programme for approaching the analysis, development, evaluation and implementation of web applications in a disciplined and systematic way.',
+    },
+    {
+      focus: 'Relational persistence with Spring Data JPA',
+      topics: [
+        'Spring Boot–MySQL connection and entity modelling with JPA and Hibernate',
+        'Relationships, composite keys and Lazy and Eager fetching strategies',
+        'CRUD repositories, JdbcTemplate and persistence operations',
+        'Query methods, Optional, pagination and dynamic sorting',
+        'JPQL, native SQL, projections, SpEL and stored procedures',
+        'ACID transactions, rollback and auditing with Entity Listeners',
+      ],
+      note: 'A practical path for modelling, querying and maintaining relational data from an API with Spring Boot, Spring Data JPA and MySQL.',
     },
     {
       focus: 'Skill design for Claude Code',

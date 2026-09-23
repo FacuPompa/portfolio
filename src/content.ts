@@ -106,6 +106,14 @@ export const translations = {
         },
         {
           period: '2026',
+          title: 'Java Spring Data JPA: Bases de Datos',
+          place: 'Platzi',
+          description: 'Curso finalizado sobre persistencia relacional con Spring Data JPA, Hibernate y MySQL.',
+          status: 'Finalizado',
+          logoAlt: 'Platzi',
+        },
+        {
+          period: '2026',
           title: 'Introduction to Agent Skills',
           place: 'Anthropic',
           description: 'Curso finalizado sobre diseño, configuración, distribución y diagnóstico de Skills para Claude Code.',
@@ -259,6 +267,14 @@ export const translations = {
           status: 'In progress',
           logo: '/logo-unsl.webp',
           logoAlt: 'Universidad Nacional de San Luis',
+        },
+        {
+          period: '2026',
+          title: 'Java Spring Data JPA: Databases',
+          place: 'Platzi',
+          description: 'Completed course on relational persistence with Spring Data JPA, Hibernate and MySQL.',
+          status: 'Completed',
+          logoAlt: 'Platzi',
         },
         {
           period: '2026',
