@@ -21,7 +21,7 @@ const sharedProjects = {
     demo: 'https://rawg-browser.vercel.app/',
   },
   cine: {
-    technologies: ['Java 21', 'Spring Boot', 'PostgreSQL', 'JPA', 'Docker'],
+    technologies: ['Java 21', 'Spring Boot', 'PostgreSQL', 'JPA', 'Hibernate', 'Docker'],
     repository: 'https://github.com/FacuPompa/java-spring',
   },
 }
@@ -56,7 +56,7 @@ export const translations = {
       stackTitle: 'Tecnologías y herramientas',
       stackGroups: [
         { items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS'] },
-        { items: ['Java', 'Spring Boot', 'Python'] },
+        { items: ['Java', 'Spring Boot', 'Spring Data JPA', 'Spring Security', 'Spring Web', 'Python'] },
         { items: ['PostgreSQL'] },
         { items: ['Git', 'GitHub', 'Docker', 'Notion', 'Obsidian', 'Arch Linux', 'Codex', 'OpenCode'] },
       ],
@@ -71,7 +71,7 @@ export const translations = {
             'Comunidad full stack para conversar, preguntar y responder sobre videojuegos narrativos sin exponer avances que cada persona todavía no alcanzó.',
           outcome:
             'El backend filtra cada publicación según el checkpoint guardado del usuario. Incluye autenticación, moderación de juegos sugeridos y respuestas en hilo.',
-          technologies: ['React', 'Java', 'Spring Boot', 'PostgreSQL', 'Flyway', 'Docker'],
+          technologies: ['React', 'Java', 'Spring Boot', 'Spring Data JPA', 'Spring Security', 'Spring Web', 'JWT', 'Hibernate', 'PostgreSQL', 'Flyway', 'Docker'],
           ...sharedProjects.umbral,
         },
         {
@@ -106,9 +106,17 @@ export const translations = {
         },
         {
           period: '2026',
+          title: 'Java Spring Security: Autenticación y Seguridad Web',
+          place: 'Platzi',
+          description: 'Curso finalizado sobre autenticación y autorización de APIs con Spring Security y JWT.',
+          status: 'Finalizado',
+          logoAlt: 'Platzi',
+        },
+        {
+          period: '2026',
           title: 'Java Spring Data JPA: Bases de Datos',
           place: 'Platzi',
-          description: 'Curso finalizado sobre persistencia relacional con Spring Data JPA, Hibernate y MySQL.',
+          description: 'Curso finalizado sobre persistencia relacional con Spring Data JPA, Hibernate y PostgreSQL.',
           status: 'Finalizado',
           logoAlt: 'Platzi',
         },
@@ -145,7 +153,7 @@ export const translations = {
           logoAlt: 'Platzi',
         },
         {
-          period: '2022 — 2023',
+          period: '2022 - 2023',
           title: 'React JS',
           place: 'CoderHouse',
           description: 'Curso independiente enfocado en desarrollo de interfaces con React.',
@@ -154,7 +162,7 @@ export const translations = {
           logoAlt: 'CoderHouse',
         },
         {
-          period: '2022 — 2023',
+          period: '2022 - 2023',
           title: 'JavaScript',
           place: 'CoderHouse',
           description: 'Curso independiente de JavaScript.',
@@ -163,7 +171,7 @@ export const translations = {
           logoAlt: 'CoderHouse',
         },
         {
-          period: '2022 — 2023',
+          period: '2022 - 2023',
           title: 'HTML y CSS',
           place: 'CoderHouse',
           description: 'Curso independiente de fundamentos para interfaces web.',
@@ -220,7 +228,7 @@ export const translations = {
       stackTitle: 'Technologies and tools',
       stackGroups: [
         { items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS'] },
-        { items: ['Java', 'Spring Boot', 'Python'] },
+        { items: ['Java', 'Spring Boot', 'Spring Data JPA', 'Spring Security', 'Spring Web', 'Python'] },
         { items: ['PostgreSQL'] },
         { items: ['Git', 'GitHub', 'Docker', 'Notion', 'Obsidian', 'Arch Linux', 'Codex', 'OpenCode'] },
       ],
@@ -235,7 +243,7 @@ export const translations = {
             'A full-stack community for discussing, asking about and replying to narrative games without exposing story progress a person has not yet reached.',
           outcome:
             'The backend filters every post against the user’s saved checkpoint. It includes authentication, moderation for suggested games and threaded replies.',
-          technologies: ['React', 'Java', 'Spring Boot', 'PostgreSQL', 'Flyway', 'Docker'],
+          technologies: ['React', 'Java', 'Spring Boot', 'Spring Data JPA', 'Spring Security', 'Spring Web', 'JWT', 'Hibernate', 'PostgreSQL', 'Flyway', 'Docker'],
           ...sharedProjects.umbral,
         },
         {
@@ -270,9 +278,17 @@ export const translations = {
         },
         {
           period: '2026',
+          title: 'Java Spring Security: Authentication and Web Security',
+          place: 'Platzi',
+          description: 'Completed course on API authentication and authorization with Spring Security and JWT.',
+          status: 'Completed',
+          logoAlt: 'Platzi',
+        },
+        {
+          period: '2026',
           title: 'Java Spring Data JPA: Databases',
           place: 'Platzi',
-          description: 'Completed course on relational persistence with Spring Data JPA, Hibernate and MySQL.',
+          description: 'Completed course on relational persistence with Spring Data JPA, Hibernate and PostgreSQL.',
           status: 'Completed',
           logoAlt: 'Platzi',
         },
@@ -309,7 +325,7 @@ export const translations = {
           logoAlt: 'Platzi',
         },
         {
-          period: '2022 — 2023',
+          period: '2022 - 2023',
           title: 'React JS',
           place: 'CoderHouse',
           description: 'Independent course focused on building interfaces with React.',
@@ -318,7 +334,7 @@ export const translations = {
           logoAlt: 'CoderHouse',
         },
         {
-          period: '2022 — 2023',
+          period: '2022 - 2023',
           title: 'JavaScript',
           place: 'CoderHouse',
           description: 'Independent JavaScript course.',
@@ -327,7 +343,7 @@ export const translations = {
           logoAlt: 'CoderHouse',
         },
         {
-          period: '2022 — 2023',
+          period: '2022 - 2023',
           title: 'HTML and CSS',
           place: 'CoderHouse',
           description: 'Independent course on web interface foundations.',
