@@ -13,6 +13,7 @@ const editorialCopy = {
     evidence: 'Evidencia del proyecto',
     umbralHomeCaption: 'Landing de Umbral: catálogo y acceso a una comunidad sin spoilers.',
     umbralDetailCaption: 'Detalle de juego: el progreso define qué conversaciones se habilitan.',
+    umbralLibraryCaption: 'Biblioteca personal: juegos guardados, progreso, estados y favoritos.',
     rawgMainCaption: 'Portada de RAWG Browser: búsqueda y juegos populares.',
     rawgTrendsCaption: 'Vista de tendencias.',
     rawgMobileCaption: 'Adaptación móvil.',
@@ -49,6 +50,7 @@ const editorialCopy = {
     evidence: 'Project evidence',
     umbralHomeCaption: 'Umbral landing page: catalogue and access to a spoiler-safe community.',
     umbralDetailCaption: 'Game detail: saved progress determines which conversations are available.',
+    umbralLibraryCaption: 'Personal library: saved games, progress, statuses and favourites.',
     rawgMainCaption: 'RAWG Browser home: search and popular games.',
     rawgTrendsCaption: 'Trending games view.',
     rawgMobileCaption: 'Mobile adaptation.',
@@ -367,14 +369,19 @@ function App() {
   const visibleEducation = showAllEducation ? t.education.timelineItems : t.education.timelineItems.slice(0, 3)
   const umbralImages = [
     {
-      src: '/assets/projects/umbral-home.jpg',
+      src: '/assets/projects/umbral-home.webp',
       alt: language === 'es' ? 'Landing de Umbral con catálogo de videojuegos narrativos' : 'Umbral landing page with a narrative games catalogue',
       caption: copy.umbralHomeCaption,
     },
     {
-      src: '/assets/projects/umbral-game-detail.jpg',
-      alt: language === 'es' ? 'Detalle de Persona 5 Royal en Umbral' : 'Persona 5 Royal game detail in Umbral',
+      src: '/assets/projects/umbral-game-detail.webp',
+      alt: language === 'es' ? 'Detalle de Outer Wilds en Umbral' : 'Outer Wilds game detail in Umbral',
       caption: copy.umbralDetailCaption,
+    },
+    {
+      src: '/assets/projects/umbral-library.webp',
+      alt: language === 'es' ? 'Biblioteca personal de Umbral con estados, progreso y favoritos' : 'Umbral personal library with statuses, progress and favourites',
+      caption: copy.umbralLibraryCaption,
     },
   ] as const
   const rawgImages = [
