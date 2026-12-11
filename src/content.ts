@@ -1,7 +1,7 @@
 export type Language = 'es' | 'en'
 
 type Project = {
-  id: 'umbral' | 'rawg' | 'pellet'
+  id: 'umbral' | 'rawg' | 'pellet' | 'lets-find-out'
   title: string
   description: string
   outcome?: string
@@ -23,6 +23,10 @@ const sharedProjects = {
   pellet: {
     technologies: ['Java', 'Spring Boot', 'Spring Web', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'JWT', 'PostgreSQL', 'Flyway', 'Docker'],
     repository: 'https://github.com/FacuPompa/pellet',
+  },
+  'lets-find-out': {
+    technologies: ['Oracle APEX', 'PL/SQL', 'Oracle Database', 'APEXlang'],
+    repository: 'https://github.com/FacuPompa/lets-find-out-apex',
   },
 }
 
@@ -89,6 +93,13 @@ export const translations = {
             'API REST en desarrollo como base de un futuro sistema de gestión para distribuidoras y forrajerías. Hoy permite administrar clientes, deudas, cobros, productos y existencias; todavía no cuenta con interfaz.',
           outcome: 'Incluye cobros parciales y anulaciones auditables, acceso por roles y movimientos de stock con historial paginado.',
           ...sharedProjects.pellet,
+        },
+        {
+          id: 'lets-find-out',
+          title: 'Let’s Find Out!',
+          description: 'Aplicación en Oracle APEX para que dos personas registren su tiempo y comparen el avance de sus metas.',
+          outcome: 'Incluye cronómetros por categoría, sesiones para hábitos personales y un sistema de puntajes con cierres semanales y recuento mensual.',
+          ...sharedProjects['lets-find-out'],
         },
       ] satisfies Project[],
     },
@@ -255,6 +266,13 @@ export const translations = {
             'REST API in development as the foundation for a future management system for distributors and feed stores. It currently manages customers, debts, payments, products and inventory; it does not have a user interface yet.',
           outcome: 'Includes auditable partial payments and cancellations, role based access, and stock movements with paginated history.',
           ...sharedProjects.pellet,
+        },
+        {
+          id: 'lets-find-out',
+          title: 'Let’s Find Out!',
+          description: 'An Oracle APEX application for two people to track their time and compare progress toward their goals.',
+          outcome: 'Includes timers by category, sessions for personal habits, and a scoring system with weekly summaries and monthly results.',
+          ...sharedProjects['lets-find-out'],
         },
       ] satisfies Project[],
     },
