@@ -3,17 +3,15 @@ import type { LucideIcon } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import type { IconType } from 'react-icons'
 import {
-  SiArchlinux,
   SiCss,
   SiDocker,
+  SiFedora,
   SiGit,
-  SiGithub,
+  SiGithubactions,
   SiHtml5,
   SiHibernate,
   SiJavascript,
   SiJsonwebtokens,
-  SiNotion,
-  SiObsidian,
   SiOpencode,
   SiPython,
   SiReact,
@@ -24,6 +22,7 @@ import {
 } from 'react-icons/si'
 import { BiLogoPostgresql, BiLogoSpringBoot } from 'react-icons/bi'
 import { FaJava } from 'react-icons/fa'
+import { GrOracle } from 'react-icons/gr'
 
 type TechnologyIcon = IconType | LucideIcon
 
@@ -35,7 +34,6 @@ const technologyIcons: Record<string, TechnologyIcon> = {
   React: SiReact,
   'Tailwind CSS': SiTailwindcss,
   Java: FaJava,
-  'Java 21': FaJava,
   'Spring Boot': BiLogoSpringBoot,
   'Spring Data JPA': SiSpring,
   'Spring Security': SiSpringsecurity,
@@ -45,12 +43,17 @@ const technologyIcons: Record<string, TechnologyIcon> = {
   Flyway: Database,
   Python: SiPython,
   Git: SiGit,
-  GitHub: SiGithub,
   PostgreSQL: BiLogoPostgresql,
   Docker: SiDocker,
-  Notion: SiNotion,
-  Obsidian: SiObsidian,
-  'Arch Linux': SiArchlinux,
+  SQL: Database,
+  'PL/SQL': GrOracle,
+  APEXlang: GrOracle,
+  'Oracle Database': GrOracle,
+  'Oracle APEX': GrOracle,
+  'Oracle Cloud': GrOracle,
+  'Oracle SQLcl': GrOracle,
+  'GitHub Actions': SiGithubactions,
+  Fedora: SiFedora,
   Codex: Bot,
   OpenCode: SiOpencode,
   'Context API': Layers3,
@@ -64,7 +67,6 @@ const technologyColors: Record<string, string> = {
   React: '#61dafb',
   'Tailwind CSS': '#06b6d4',
   Java: '#f89820',
-  'Java 21': '#f89820',
   'Spring Boot': '#6db33f',
   'Spring Data JPA': '#6db33f',
   'Spring Security': '#6db33f',
@@ -74,12 +76,17 @@ const technologyColors: Record<string, string> = {
   Flyway: '#cc0200',
   Python: '#3776ab',
   Git: '#f05032',
-  GitHub: '#f1eee7',
   PostgreSQL: '#4169e1',
   Docker: '#2496ed',
-  Notion: '#f1eee7',
-  Obsidian: '#a88bfa',
-  'Arch Linux': '#1793d1',
+  SQL: '#336791',
+  'PL/SQL': '#f80000',
+  APEXlang: '#f80000',
+  'Oracle Database': '#f80000',
+  'Oracle APEX': '#f80000',
+  'Oracle Cloud': '#f80000',
+  'Oracle SQLcl': '#f80000',
+  'GitHub Actions': '#2088ff',
+  Fedora: '#51a2da',
   Codex: '#10a37f',
   OpenCode: '#f1eee7',
   'Context API': '#61dafb',
@@ -98,7 +105,7 @@ export function TechnologyIcons({
     <ul className={`technology-list technology-list--${variant}`} aria-label={label}>
       {items.map((item) => {
         const Icon = technologyIcons[item] ?? Database
-        const color = item === 'GitHub' || item === 'Notion' || item === 'OpenCode'
+        const color = item === 'OpenCode'
           ? 'var(--monochrome-icon)'
           : technologyColors[item] ?? '#9bb2c2'
         return (
