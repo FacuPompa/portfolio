@@ -18,7 +18,7 @@ import {
   SiSpring,
   SiSpringsecurity,
   SiTailwindcss,
-  SiWarp,
+  SiTypescript,
 } from 'react-icons/si'
 import { BiLogoPostgresql, BiLogoSpringBoot } from 'react-icons/bi'
 import { FaJava } from 'react-icons/fa'
@@ -30,6 +30,7 @@ const technologyIcons: Record<string, TechnologyIcon> = {
   HTML5: SiHtml5,
   CSS3: SiCss,
   JavaScript: SiJavascript,
+  TypeScript: SiTypescript,
   React: SiReact,
   'Tailwind CSS': SiTailwindcss,
   Java: FaJava,
@@ -53,7 +54,6 @@ const technologyIcons: Record<string, TechnologyIcon> = {
   'Oracle SQLcl': GrOracle,
   'GitHub Actions': SiGithubactions,
   Fedora: SiFedora,
-  Warp: SiWarp,
   Codex: Bot,
   OpenCode: SiOpencode,
   'Context API': Layers3,
@@ -63,6 +63,7 @@ const technologyColors: Record<string, string> = {
   HTML5: '#e34f26',
   CSS3: '#1572b6',
   JavaScript: '#f7df1e',
+  TypeScript: '#3178c6',
   React: '#61dafb',
   'Tailwind CSS': '#06b6d4',
   Java: '#f89820',
@@ -86,7 +87,6 @@ const technologyColors: Record<string, string> = {
   'Oracle SQLcl': '#f80000',
   'GitHub Actions': '#2088ff',
   Fedora: '#51a2da',
-  Warp: '#01a4ff',
   Codex: '#10a37f',
   OpenCode: '#f1eee7',
   'Context API': '#61dafb',

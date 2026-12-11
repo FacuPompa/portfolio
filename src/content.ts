@@ -27,9 +27,9 @@ const sharedProjects = {
 }
 
 export const technologyStack = {
-  frontend: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Python', 'Java', 'SQL', 'PL/SQL', 'APEXlang'],
-  backend: ['Spring Boot', 'PostgreSQL', 'Oracle Database', 'Oracle APEX'],
-  tools: ['Docker', 'Git', 'GitHub Actions', 'Oracle Cloud', 'Oracle SQLcl', 'Fedora', 'Warp', 'Codex', 'OpenCode'],
+  frontend: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Python', 'Java', 'SQL', 'PL/SQL', 'APEXlang'],
+  backend: ['Spring Boot', 'Spring Data JPA', 'Spring Security', 'Spring Web', 'PostgreSQL', 'Oracle Database', 'Oracle APEX'],
+  tools: ['Docker', 'Git', 'GitHub Actions', 'Oracle Cloud', 'Oracle SQLcl', 'Fedora', 'Codex', 'OpenCode'],
 } as const
 
 export const translations = {
