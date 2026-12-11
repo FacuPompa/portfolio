@@ -5,6 +5,7 @@ import { Header } from './components/Header'
 import { ProjectGallery } from './components/ProjectGallery'
 import { Starfield } from './components/Starfield'
 import { TechnologyIcons } from './components/TechnologyIcons'
+import { technologyStack } from './content'
 import { useLanguage } from './context/language-context'
 
 const editorialCopy = {
@@ -16,8 +17,6 @@ const editorialCopy = {
     rawgMainCaption: 'Portada de RAWG Browser: búsqueda y juegos populares.',
     rawgTrendsCaption: 'Vista de tendencias.',
     rawgMobileCaption: 'Adaptación móvil.',
-    cineSwaggerCaption: 'Documentación real de la API en Swagger/OpenAPI.',
-    cineJsonCaption: 'Respuesta JSON real del catálogo de películas.',
     openDemo: 'Abrir proyecto',
     openCode: 'Ver código',
     gallery: {
@@ -34,9 +33,9 @@ const editorialCopy = {
     showLessEducation: 'Ver menos',
     backToTop: 'Volver al inicio',
     techLabels: {
-      frontend: 'Frontend',
-      backend: 'Backend y datos',
-      tools: 'Herramientas',
+      frontend: 'Lenguajes y Frontend',
+      backend: 'Backend y Bases de Datos',
+      tools: 'DevOps, Entorno y Herramientas',
     },
   },
   en: {
@@ -47,8 +46,6 @@ const editorialCopy = {
     rawgMainCaption: 'RAWG Browser home: search and popular games.',
     rawgTrendsCaption: 'Trending games view.',
     rawgMobileCaption: 'Mobile adaptation.',
-    cineSwaggerCaption: 'Real API documentation in Swagger/OpenAPI.',
-    cineJsonCaption: 'Real JSON response from the movie catalogue.',
     openDemo: 'Open project',
     openCode: 'View code',
     gallery: {
@@ -65,9 +62,9 @@ const editorialCopy = {
     showLessEducation: 'Show less',
     backToTop: 'Back to top',
     techLabels: {
-      frontend: 'Frontend',
-      backend: 'Backend and data',
-      tools: 'Tools',
+      frontend: 'Languages and Frontend',
+      backend: 'Backend and Databases',
+      tools: 'DevOps, Environment and Tools',
     },
   },
 } as const
@@ -350,10 +347,6 @@ function App() {
   const umbral = t.projects.items.find((project) => project.id === 'umbral')!
   const rawg = t.projects.items.find((project) => project.id === 'rawg')!
   const pellet = t.projects.items.find((project) => project.id === 'pellet')!
-  const cine = t.projects.items.find((project) => project.id === 'cine')!
-  const frontend = t.about.stackGroups[0].items
-  const backend = [...t.about.stackGroups[1].items, ...t.about.stackGroups[2].items]
-  const tools = t.about.stackGroups[3].items
   const educationDetails = educationDrafts[language]
   const visibleEducation = showAllEducation ? t.education.timelineItems : t.education.timelineItems.slice(0, 3)
   const umbralImages = [
@@ -390,18 +383,6 @@ function App() {
       caption: copy.rawgMobileCaption,
     },
   ] as const
-  const cineImages = [
-    {
-      src: '/assets/projects/cine-java-swagger-openapi.webp',
-      alt: language === 'es' ? 'Documentación Swagger de Cine Java' : 'Cine Java Swagger documentation',
-      caption: copy.cineSwaggerCaption,
-    },
-    {
-      src: '/assets/projects/cine-java-json-response.webp',
-      alt: language === 'es' ? 'Respuesta JSON de Cine Java' : 'Cine Java JSON response',
-      caption: copy.cineJsonCaption,
-    },
-  ] as const
 
   return (
     <div className="editorial-page">
@@ -431,15 +412,15 @@ function App() {
           <div className="technology-groups">
             <section aria-labelledby="frontend-title">
               <h3 id="frontend-title">{copy.techLabels.frontend}</h3>
-              <TechnologyIcons items={frontend} label={copy.techLabels.frontend} />
+              <TechnologyIcons items={technologyStack.frontend} label={copy.techLabels.frontend} />
             </section>
             <section aria-labelledby="backend-title">
               <h3 id="backend-title">{copy.techLabels.backend}</h3>
-              <TechnologyIcons items={backend} label={copy.techLabels.backend} />
+              <TechnologyIcons items={technologyStack.backend} label={copy.techLabels.backend} />
             </section>
             <section aria-labelledby="tools-title">
               <h3 id="tools-title">{copy.techLabels.tools}</h3>
-              <TechnologyIcons items={tools} label={copy.techLabels.tools} />
+              <TechnologyIcons items={technologyStack.tools} label={copy.techLabels.tools} />
             </section>
           </div>
         </section>
@@ -520,27 +501,6 @@ function App() {
               <TechnologyIcons items={rawg.technologies} label={`${copy.technologies}: ${rawg.title}`} variant="project" />
 
               <ProjectGallery title={rawg.title} images={rawgImages} labels={copy.gallery} />
-            </article>
-
-            <article className="project-entry" aria-labelledby="cine-title">
-              <header className="project-heading">
-                <div>
-                  <h3 id="cine-title">{cine.title}</h3>
-                  <p className="project-description">{cine.description}</p>
-                </div>
-                {cine.repository && (
-                  <div className="project-links">
-                    <a href={cine.repository} target="_blank" rel="noreferrer">
-                      <Github size={17} aria-hidden="true" />
-                      {copy.openCode}
-                    </a>
-                  </div>
-                )}
-              </header>
-              <p className="project-outcome">{cine.outcome}</p>
-              <TechnologyIcons items={cine.technologies} label={`${copy.technologies}: ${cine.title}`} variant="project" />
-
-              <ProjectGallery title={cine.title} images={cineImages} labels={copy.gallery} />
             </article>
           </div>
         </section>

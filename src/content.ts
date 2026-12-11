@@ -1,7 +1,7 @@
 export type Language = 'es' | 'en'
 
 type Project = {
-  id: 'umbral' | 'rawg' | 'pellet' | 'cine'
+  id: 'umbral' | 'rawg' | 'pellet'
   title: string
   description: string
   outcome?: string
@@ -24,11 +24,13 @@ const sharedProjects = {
     technologies: ['Java', 'Spring Boot', 'Spring Web', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'JWT', 'PostgreSQL', 'Flyway', 'Docker'],
     repository: 'https://github.com/FacuPompa/pellet',
   },
-  cine: {
-    technologies: ['Java 21', 'Spring Boot', 'PostgreSQL', 'JPA', 'Hibernate', 'Docker'],
-    repository: 'https://github.com/FacuPompa/java-spring',
-  },
 }
+
+export const technologyStack = {
+  frontend: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Python', 'Java', 'SQL', 'PL/SQL', 'APEXlang'],
+  backend: ['Spring Boot', 'PostgreSQL', 'Oracle Database', 'Oracle APEX'],
+  tools: ['Docker', 'Git', 'GitHub Actions', 'Oracle Cloud', 'Oracle SQLcl', 'Fedora', 'Warp', 'Codex', 'OpenCode'],
+} as const
 
 export const translations = {
   es: {
@@ -58,12 +60,6 @@ export const translations = {
       philosophy:
         'Curso la Tecnicatura Universitaria en Desarrollo Web en la Universidad Nacional de San Luis y la complemento con capacitación por cuenta propia. Sigo incorporando conocimientos mediante proyectos de punta a punta y herramientas como Git, Docker y agentes de IA como Codex y OpenCode, que uso para investigar, revisar alternativas e iterar sin dejar de comprender lo que construyo.',
       stackTitle: 'Tecnologías y herramientas',
-      stackGroups: [
-        { items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS'] },
-        { items: ['Java', 'Spring Boot', 'Spring Data JPA', 'Spring Security', 'Spring Web', 'Python'] },
-        { items: ['PostgreSQL'] },
-        { items: ['Git', 'GitHub', 'Docker', 'Notion', 'Obsidian', 'Arch Linux', 'Codex', 'OpenCode'] },
-      ],
     },
     projects: {
       title: 'Proyectos seleccionados',
@@ -93,14 +89,6 @@ export const translations = {
             'API REST en desarrollo como base de un futuro sistema de gestión para distribuidoras y forrajerías. Hoy permite administrar clientes, deudas, cobros, productos y existencias; todavía no cuenta con interfaz.',
           outcome: 'Incluye cobros parciales y anulaciones auditables, acceso por roles y movimientos de stock con historial paginado.',
           ...sharedProjects.pellet,
-        },
-        {
-          id: 'cine',
-          title: 'Cine Java API',
-          description:
-            'API REST de películas creada para practicar una arquitectura backend por capas y persistencia relacional.',
-          outcome: 'Spring Web, JPA, mapeos y catálogo almacenado en PostgreSQL.',
-          ...sharedProjects.cine,
         },
       ] satisfies Project[],
     },
@@ -238,12 +226,6 @@ export const translations = {
       philosophy:
         'I am pursuing a University Technical Degree in Web Development at Universidad Nacional de San Luis and complement it with self-directed learning. I continue expanding my knowledge through end-to-end projects and tools such as Git, Docker and AI agents like Codex and OpenCode, which I use to research, review alternatives and iterate while still understanding what I build.',
       stackTitle: 'Technologies and tools',
-      stackGroups: [
-        { items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Tailwind CSS'] },
-        { items: ['Java', 'Spring Boot', 'Spring Data JPA', 'Spring Security', 'Spring Web', 'Python'] },
-        { items: ['PostgreSQL'] },
-        { items: ['Git', 'GitHub', 'Docker', 'Notion', 'Obsidian', 'Arch Linux', 'Codex', 'OpenCode'] },
-      ],
     },
     projects: {
       title: 'Selected projects',
@@ -273,14 +255,6 @@ export const translations = {
             'REST API in development as the foundation for a future management system for distributors and feed stores. It currently manages customers, debts, payments, products and inventory; it does not have a user interface yet.',
           outcome: 'Includes auditable partial payments and cancellations, role based access, and stock movements with paginated history.',
           ...sharedProjects.pellet,
-        },
-        {
-          id: 'cine',
-          title: 'Cine Java API',
-          description:
-            'A movie REST API created to practice layered backend architecture and relational persistence.',
-          outcome: 'Spring Web, JPA, mappings and a PostgreSQL-backed catalogue.',
-          ...sharedProjects.cine,
         },
       ] satisfies Project[],
     },
