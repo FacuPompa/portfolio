@@ -1,7 +1,7 @@
 export type Language = 'es' | 'en'
 
 type Project = {
-  id: 'umbral' | 'rawg' | 'cine'
+  id: 'umbral' | 'rawg' | 'pellet' | 'cine'
   title: string
   description: string
   outcome?: string
@@ -19,6 +19,10 @@ const sharedProjects = {
     technologies: ['React', 'Tailwind CSS', 'Context API'],
     repository: 'https://github.com/FacuPompa/rawg-browser',
     demo: 'https://rawg-browser.vercel.app/',
+  },
+  pellet: {
+    technologies: ['Java', 'Spring Boot', 'Spring Web', 'Spring Security', 'Spring Data JPA', 'Hibernate', 'JWT', 'PostgreSQL', 'Flyway', 'Docker'],
+    repository: 'https://github.com/FacuPompa/pellet',
   },
   cine: {
     technologies: ['Java 21', 'Spring Boot', 'PostgreSQL', 'JPA', 'Hibernate', 'Docker'],
@@ -81,6 +85,14 @@ export const translations = {
             'Aplicación web para explorar videojuegos por consola, género, lanzamientos y popularidad, consumiendo la API de RAWG.',
           outcome: 'Búsqueda, filtros, favoritos persistentes y navegación responsive.',
           ...sharedProjects.rawg,
+        },
+        {
+          id: 'pellet',
+          title: 'Pellet API',
+          description:
+            'API REST en desarrollo como base de un futuro sistema de gestión para distribuidoras y forrajerías. Hoy permite administrar clientes, deudas, cobros, productos y existencias; todavía no cuenta con interfaz.',
+          outcome: 'Incluye cobros parciales y anulaciones auditables, acceso por roles y movimientos de stock con historial paginado.',
+          ...sharedProjects.pellet,
         },
         {
           id: 'cine',
@@ -253,6 +265,14 @@ export const translations = {
             'A web application for exploring video games by platform, genre, releases and popularity using the RAWG API.',
           outcome: 'Search, filters, persistent favorites and responsive navigation.',
           ...sharedProjects.rawg,
+        },
+        {
+          id: 'pellet',
+          title: 'Pellet API',
+          description:
+            'REST API in development as the foundation for a future management system for distributors and feed stores. It currently manages customers, debts, payments, products and inventory; it does not have a user interface yet.',
+          outcome: 'Includes auditable partial payments and cancellations, role based access, and stock movements with paginated history.',
+          ...sharedProjects.pellet,
         },
         {
           id: 'cine',

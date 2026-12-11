@@ -361,6 +361,7 @@ function App() {
   const copy = editorialCopy[language]
   const umbral = t.projects.items.find((project) => project.id === 'umbral')!
   const rawg = t.projects.items.find((project) => project.id === 'rawg')!
+  const pellet = t.projects.items.find((project) => project.id === 'pellet')!
   const cine = t.projects.items.find((project) => project.id === 'cine')!
   const frontend = t.about.stackGroups[0].items
   const backend = [...t.about.stackGroups[1].items, ...t.about.stackGroups[2].items]
@@ -460,6 +461,25 @@ function App() {
             <h2 id="projects-title">{t.projects.title}</h2>
           </header>
           <div className="project-list">
+            <article className="project-entry" aria-labelledby="pellet-title">
+              <header className="project-heading">
+                <div>
+                  <h3 id="pellet-title">{pellet.title}</h3>
+                  <p className="project-description">{pellet.description}</p>
+                </div>
+                {pellet.repository && (
+                  <div className="project-links">
+                    <a href={pellet.repository} target="_blank" rel="noreferrer">
+                      <Github size={17} aria-hidden="true" />
+                      {copy.openCode}
+                    </a>
+                  </div>
+                )}
+              </header>
+              <p className="project-outcome">{pellet.outcome}</p>
+              <TechnologyIcons items={pellet.technologies} label={`${copy.technologies}: ${pellet.title}`} variant="project" />
+            </article>
+
             <article className="project-entry project-entry--umbral" aria-labelledby="umbral-title">
               <header className="project-heading">
                 <div>
