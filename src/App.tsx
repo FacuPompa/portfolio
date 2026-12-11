@@ -17,6 +17,9 @@ const editorialCopy = {
     rawgMainCaption: 'Portada de RAWG Browser: búsqueda y juegos populares.',
     rawgTrendsCaption: 'Vista de tendencias.',
     rawgMobileCaption: 'Adaptación móvil.',
+    lfoProgressCaption: 'Progreso semanal en Oracle APEX con datos ficticios de demostración.',
+    lfoLoginCaption: 'Pantalla de inicio de sesión en Oracle APEX.',
+    lfoHomeCaption: 'Inicio con los cronómetros de Trabajo, Estudio, Ocio y Cultivo.',
     openDemo: 'Abrir proyecto',
     openCode: 'Ver código',
     gallery: {
@@ -46,6 +49,9 @@ const editorialCopy = {
     rawgMainCaption: 'RAWG Browser home: search and popular games.',
     rawgTrendsCaption: 'Trending games view.',
     rawgMobileCaption: 'Mobile adaptation.',
+    lfoProgressCaption: 'Weekly progress in Oracle APEX with fictional demo data.',
+    lfoLoginCaption: 'Oracle APEX sign-in screen.',
+    lfoHomeCaption: 'Home screen with timers for work, study, leisure and habits.',
     openDemo: 'Open project',
     openCode: 'View code',
     gallery: {
@@ -347,6 +353,7 @@ function App() {
   const umbral = t.projects.items.find((project) => project.id === 'umbral')!
   const rawg = t.projects.items.find((project) => project.id === 'rawg')!
   const pellet = t.projects.items.find((project) => project.id === 'pellet')!
+  const letsFindOut = t.projects.items.find((project) => project.id === 'lets-find-out')!
   const educationDetails = educationDrafts[language]
   const visibleEducation = showAllEducation ? t.education.timelineItems : t.education.timelineItems.slice(0, 3)
   const umbralImages = [
@@ -381,6 +388,23 @@ function App() {
       src: '/assets/projects/rawg-browser-home-mobile.webp',
       alt: language === 'es' ? 'Versión móvil de RAWG Browser' : 'Mobile version of RAWG Browser',
       caption: copy.rawgMobileCaption,
+    },
+  ] as const
+  const letsFindOutImages = [
+    {
+      src: '/assets/projects/lfo-apex-progress.webp',
+      alt: language === 'es' ? 'Tabla semanal de horas registradas y objetivos por categoría' : 'Weekly table of logged hours and targets by category',
+      caption: copy.lfoProgressCaption,
+    },
+    {
+      src: '/assets/projects/lfo-apex-login.webp',
+      alt: language === 'es' ? 'Formulario de inicio de sesión con campos de usuario y contraseña' : 'Sign-in form with username and password fields',
+      caption: copy.lfoLoginCaption,
+    },
+    {
+      src: '/assets/projects/lfo-apex-home.webp',
+      alt: language === 'es' ? 'Panel de inicio con cuatro cronómetros' : 'Home dashboard with four timers',
+      caption: copy.lfoHomeCaption,
     },
   ] as const
 
@@ -447,6 +471,25 @@ function App() {
               </header>
               <p className="project-outcome">{pellet.outcome}</p>
               <TechnologyIcons items={pellet.technologies} label={`${copy.technologies}: ${pellet.title}`} variant="project" />
+            </article>
+
+            <article className="project-entry" aria-labelledby="lets-find-out-title">
+              <header className="project-heading">
+                <div>
+                  <h3 id="lets-find-out-title">{letsFindOut.title}</h3>
+                  <p className="project-description">{letsFindOut.description}</p>
+                </div>
+                <div className="project-links">
+                  <a href={letsFindOut.repository} target="_blank" rel="noreferrer">
+                    <Github size={17} aria-hidden="true" />
+                    {copy.openCode}
+                  </a>
+                </div>
+              </header>
+              <p className="project-outcome">{letsFindOut.outcome}</p>
+              <TechnologyIcons items={letsFindOut.technologies} label={`${copy.technologies}: ${letsFindOut.title}`} variant="project" />
+
+              <ProjectGallery title={letsFindOut.title} images={letsFindOutImages} labels={copy.gallery} />
             </article>
 
             <article className="project-entry project-entry--umbral" aria-labelledby="umbral-title">
