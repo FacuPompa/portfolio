@@ -10,7 +10,6 @@ import { useLanguage } from './context/language-context'
 const editorialCopy = {
   es: {
     technologies: 'Tecnologías',
-    evidence: 'Evidencia del proyecto',
     umbralHomeCaption: 'Landing de Umbral: catálogo y acceso a una comunidad sin spoilers.',
     umbralDetailCaption: 'Detalle de juego: el progreso define qué conversaciones se habilitan.',
     umbralLibraryCaption: 'Biblioteca personal: juegos guardados, progreso, estados y favoritos.',
@@ -22,16 +21,11 @@ const editorialCopy = {
     openDemo: 'Abrir proyecto',
     openCode: 'Ver código',
     gallery: {
-      open: 'Ver galería',
-      close: 'Cerrar galería',
+      screenshots: 'Capturas del proyecto',
       previous: 'Imagen anterior',
       next: 'Imagen siguiente',
-      zoomControls: 'Controles de zoom',
-      zoomIn: 'Acercar imagen',
-      zoomOut: 'Alejar imagen',
-      resetZoom: 'Restablecer zoom',
-      zoomLevel: 'Nivel de zoom',
-      loading: 'Cargando imagen…',
+      fullSize: 'Ver original',
+      newTab: 'se abre en otra pestaña',
     },
     languagesParagraph:
       'Los idiomas también forman parte de mi perfil: el español es mi lengua nativa; sé inglés con nivel C1, aplicado en contextos profesionales, y japonés con nivel B1.',
@@ -47,7 +41,6 @@ const editorialCopy = {
   },
   en: {
     technologies: 'Technologies',
-    evidence: 'Project evidence',
     umbralHomeCaption: 'Umbral landing page: catalogue and access to a spoiler-safe community.',
     umbralDetailCaption: 'Game detail: saved progress determines which conversations are available.',
     umbralLibraryCaption: 'Personal library: saved games, progress, statuses and favourites.',
@@ -59,16 +52,11 @@ const editorialCopy = {
     openDemo: 'Open project',
     openCode: 'View code',
     gallery: {
-      open: 'View gallery',
-      close: 'Close gallery',
+      screenshots: 'Project screenshots',
       previous: 'Previous image',
       next: 'Next image',
-      zoomControls: 'Zoom controls',
-      zoomIn: 'Zoom in',
-      zoomOut: 'Zoom out',
-      resetZoom: 'Reset zoom',
-      zoomLevel: 'Zoom level',
-      loading: 'Loading image…',
+      fullSize: 'View original',
+      newTab: 'opens in a new tab',
     },
     languagesParagraph:
       'Languages are also part of my profile: Spanish is my native language; I have C1-level English, used in professional contexts, and B1-level Japanese.',
@@ -504,9 +492,7 @@ function App() {
               <p className="project-outcome">{umbral.outcome}</p>
               <TechnologyIcons items={umbral.technologies} label={`${copy.technologies}: ${umbral.title}`} variant="project" />
 
-              <div className="project-evidence" aria-label={`${copy.evidence}: ${umbral.title}`}>
-                <ProjectGallery title={umbral.title} images={umbralImages} labels={copy.gallery} />
-              </div>
+              <ProjectGallery title={umbral.title} images={umbralImages} labels={copy.gallery} />
             </article>
 
             <article className="project-entry" aria-labelledby="rawg-title">
@@ -533,9 +519,7 @@ function App() {
               <p className="project-outcome">{rawg.outcome}</p>
               <TechnologyIcons items={rawg.technologies} label={`${copy.technologies}: ${rawg.title}`} variant="project" />
 
-              <div className="project-evidence" aria-label={`${copy.evidence}: ${rawg.title}`}>
-                <ProjectGallery title={rawg.title} images={rawgImages} labels={copy.gallery} />
-              </div>
+              <ProjectGallery title={rawg.title} images={rawgImages} labels={copy.gallery} />
             </article>
 
             <article className="project-entry" aria-labelledby="cine-title">
@@ -556,9 +540,7 @@ function App() {
               <p className="project-outcome">{cine.outcome}</p>
               <TechnologyIcons items={cine.technologies} label={`${copy.technologies}: ${cine.title}`} variant="project" />
 
-              <div className="project-evidence" aria-label={`${copy.evidence}: ${cine.title}`}>
-                <ProjectGallery title={cine.title} images={cineImages} labels={copy.gallery} />
-              </div>
+              <ProjectGallery title={cine.title} images={cineImages} labels={copy.gallery} />
             </article>
           </div>
         </section>

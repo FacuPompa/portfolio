@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { ThemeContext, type Theme } from './theme-context'
 
 const getInitialTheme = (): Theme => {
@@ -14,7 +15,7 @@ const getInitialTheme = (): Theme => {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
     try {
       localStorage.setItem('portfolio-editorial-theme', theme)
@@ -25,7 +26,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme])
 
   const value = useMemo(
-    () => ({ theme, toggleTheme: () => setTheme((current) => (current === 'dark' ? 'light' : 'dark')) }),
+    () => ({
+      theme,
+      toggleTheme: () => {
+        const update = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+
+        if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          update()
+          return
+        }
+
+        document.startViewTransition(() => flushSync(update))
+      },
+    }),
     [theme],
   )
 
